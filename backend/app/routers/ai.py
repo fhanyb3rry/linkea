@@ -1,3 +1,4 @@
+import csv
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -90,7 +91,7 @@ async def optimizacion():
     return {"disponible": True, **json.loads(archivo.read_text(encoding="utf-8"))}
 
 
-@router.get("/cnn")
+@router.get("/cnn", dependencies=[Depends(requiere_rol(Rol.COORDINADOR))])
 async def cnn():
     """Métricas de la CNN 1D sobre las secuencias de estadías (Etapa 16/17)."""
     archivo = ML_ARTEFACTOS / "cnn" / "metricas_cnn.json"
@@ -99,7 +100,19 @@ async def cnn():
                 "aviso": "Corre `python -m app.ml.cnn_datos` y luego "
                          "`python -m app.ml.cnn` para generar los resultados."}
     import json
-    return {"disponible": True, **json.loads(archivo.read_text(encoding="utf-8"))}
+    carpeta = ML_ARTEFACTOS / "cnn"
+    historial = carpeta / "historial_entrenamiento_cnn.csv"
+    return {
+        "disponible": True,
+        **json.loads(archivo.read_text(encoding="utf-8")),
+        # Curva de aprendizaje por época (pérdida de entrenamiento y validación).
+        "historial": (
+            [{"epoca": int(r["epoca"]), "perdida_train": float(r["perdida_train"]),
+              "perdida_val": float(r["perdida_val"])}
+             for r in csv.DictReader(historial.open(encoding="utf-8"))]
+            if historial.exists() else []
+        ),
+    }
 
 
 @router.get("/estadisticas",

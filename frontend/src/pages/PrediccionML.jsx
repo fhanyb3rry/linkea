@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router-dom'
 import PageTitle from '../components/layout/PageTitle'
 import VistaPractica04 from '../components/ml/VistaPractica04'
 import VistaPractica05 from '../components/ml/VistaPractica05'
+import VistaCNN from '../components/ml/VistaCNN'
 import VistaPractica06 from '../components/ml/VistaPractica06'
 import VistaSimulador from '../components/ml/VistaSimulador'
 import VistaTecnicaML from '../components/ml/VistaTecnicaML'
@@ -16,6 +17,7 @@ const VISTAS_COORDINADOR = [
   ['p04', 'Calibración y ajuste (60/20/20)'],
   ['p05', 'Comparación de motores'],
   ['p06', 'Optimización de motores'],
+  ['cnn', 'Tendencia de estadías'],
   ['tecnico', 'Cortes manuales vs aprendizaje'],
 ]
 
@@ -24,6 +26,7 @@ const SUBTITULOS = {
   p04: 'Auditoría institucional de entrenamiento (60%), validación (20%), prueba (20%) y control de sobreajuste.',
   p05: 'Comparación automática entre motores de clasificación y experimentos de sensibilidad.',
   p06: 'Búsqueda exhaustiva (GridSearchCV) y aleatoria (RandomizedSearchCV) de la mejor configuración.',
+  cnn: 'Auditoría de la red neuronal que estima si el ritmo de una estadía sube, se mantiene o baja según sus bitácoras.',
   tecnico: 'Comparativa entre criterios manuales rígidos y el modelo entrenado con casos históricos.',
 }
 
@@ -83,6 +86,7 @@ export default function PrediccionML() {
       {esCoordinador && vista === 'p04' && <VistaPractica04 />}
       {esCoordinador && vista === 'p05' && <VistaPractica05 />}
       {esCoordinador && vista === 'p06' && <VistaPractica06 />}
+      {esCoordinador && vista === 'cnn' && <VistaCNN />}
       {esCoordinador && vista === 'tecnico' && <VistaTecnicaML estado={estado} loading={loading} onReload={reload} />}
     </section>
   )

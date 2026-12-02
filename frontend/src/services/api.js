@@ -218,6 +218,11 @@ export function getSeguimiento(id) {
   return request(`/seguimientos/${id}`)
 }
 
+// Tendencia del ritmo de la estadía (modelo de bitácoras). Misma visibilidad que el seguimiento.
+export function getTendenciaEstadia(id) {
+  return request(`/seguimientos/${id}/tendencia`)
+}
+
 export function updateSeguimiento(id, cambios) {
   return sendJSON('PATCH', `/seguimientos/${id}`, cambios)
 }
@@ -487,4 +492,10 @@ export async function obtenerArchivoBlobSeg(practica, nombre) {
 
 export function descargarArchivoSeg(practica, nombre, archivo) {
   return descargar(`/segmentacion/${practica}/archivo/${nombre}`, archivo)
+}
+
+// ---- Red neuronal CNN 1D (solo coordinación): métricas, matriz y curva de aprendizaje ------
+
+export function getCNN() {
+  return request('/ai/cnn')
 }

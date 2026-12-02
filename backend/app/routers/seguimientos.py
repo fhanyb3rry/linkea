@@ -9,6 +9,7 @@ from app.core import archivos
 from app.core.database import get_database
 from app.core.estadias import con_totales, nuevo_id
 from app.core.seguridad import es_rol, requiere_rol, usuario_actual
+from app.ml.cnn_inferencia import tendencia_de_bitacoras
 from app.models.seguimiento import (
     AsesorIn,
     BitacoraIn,
@@ -97,6 +98,14 @@ async def get_seguimiento(
     seguimiento_id: str, db: AsyncIOMotorDatabase = Depends(get_database), usuario: dict = Depends(usuario_actual)
 ):
     return con_totales(await _seguimiento(db, seguimiento_id, usuario))
+
+@router.get("/{seguimiento_id}/tendencia")
+async def tendencia_estadia(
+    seguimiento_id: str, db: AsyncIOMotorDatabase = Depends(get_database), usuario: dict = Depends(usuario_actual)
+):
+    """Tendencia del ritmo de la estadía (CNN 1D sobre sus bitácoras). Mismos permisos que el seguimiento."""
+    doc = await _seguimiento(db, seguimiento_id, usuario)
+    return tendencia_de_bitacoras(doc.get("bitacoras", []))
 
 
 # ---- Coordinación -------------------------------------------------------------------------

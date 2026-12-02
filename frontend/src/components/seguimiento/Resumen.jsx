@@ -6,6 +6,7 @@ import { formatDate } from '../../lib/perfil'
 import { porcentajeHoras } from '../../lib/seguimiento'
 import { asignarAsesor, getUsuarios, updateSeguimiento } from '../../services/api'
 import { FormRow, Select, TextInput } from '../forms/FormField'
+import TendenciaEstadia from './TendenciaEstadia'
 import { Boton, ErrorTexto, Seccion } from './ui'
 
 function Stat({ icon: Icon, label, value }) {
@@ -136,6 +137,8 @@ export default function Resumen({ seg, usuario, onChange }) {
         <Stat icon={CalendarDays} label="Reportes" value={seg.reportes.length} />
         <Stat icon={TriangleAlert} label="Incidencias abiertas" value={seg.incidencias_abiertas} />
       </div>
+
+      <TendenciaEstadia seguimientoId={seg.id} bitacoras={seg.bitacoras.length} propia={usuario?.rol === 'estudiante'} />
 
       <Seccion title="Datos de la estadía">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
